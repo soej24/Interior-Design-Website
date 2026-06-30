@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>상업 공간 시공 — 주컴퍼니</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:  #0F0E0C;
+      --dark-2: #161410;
+      --dark-3: #1E1B16;
+      --dark-4: #252018;
+      --gold:   #C4A055;
+      --gold-l: #D9BA7A;
+      --cream:  #F5F2EC;
+      --text:   #E8E4DC;
+      --muted:  #8A8480;
+      --border: rgba(196,160,85,.18);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    /* ── 네비 ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(15,14,12,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--cream); text-decoration: none; letter-spacing: .04em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-back {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .8125rem; color: var(--muted);
+      text-decoration: none; letter-spacing: .06em;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--gold); }
+    .nav-back svg { transition: transform .2s; }
+    .nav-back:hover svg { transform: translateX(-3px); }
+
+    /* ── 히어로 ── */
+    .hero {
+      position: relative;
+      height: 72vh; min-height: 480px;
+      overflow: hidden;
+      margin-top: 72px;
+    }
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(15,14,12,.4) 0%,
+        rgba(15,14,12,.55) 55%,
+        rgba(15,14,12,.95) 100%);
+    }
+    .hero-copy { position: absolute; bottom: 64px; left: 72px; }
+    .hero-eyebrow {
+      font-size: .75rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 600; line-height: 1.2; color: var(--cream);
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    /* ── 공통 ── */
+    .section { padding: 96px 72px; max-width: 1280px; margin: 0 auto; }
+    .gold-line { display: inline-block; width: 48px; height: 2px; background: var(--gold); margin-bottom: 20px; }
+    .section-label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-heading {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 600; line-height: 1.3; color: var(--cream); margin-bottom: 20px;
+    }
+
+    /* ── 소개 2열 ── */
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .intro-text p { color: rgba(232,228,220,.75); line-height: 1.85; margin-bottom: 20px; font-size: .9375rem; }
+    .intro-img { border-radius: 2px; overflow: hidden; aspect-ratio: 4/3; }
+    .intro-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .intro-img:hover img { transform: scale(1.04); }
+
+    /* ── 업종별 카드 ── */
+    .types-section { background: var(--dark-2); }
+    .types-inner { max-width: 1280px; margin: 0 auto; padding: 96px 72px; }
+    .types-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-top: 56px; }
+    .type-card {
+      background: var(--dark-3);
+      padding: 40px 28px;
+      position: relative;
+      transition: background .3s;
+    }
+    .type-card:hover { background: var(--dark-4); }
+    .type-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s;
+    }
+    .type-card:hover::after { transform: scaleX(1); }
+    .type-icon {
+      width: 44px; height: 44px;
+      background: rgba(196,160,85,.1); border: 1px solid rgba(196,160,85,.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .type-card h3 { font-family: 'Pretendard', sans-serif; font-size: 1rem; font-weight: 600; color: var(--cream); margin-bottom: 10px; }
+    .type-card p { font-size: .8125rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── 특징 ── */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+    .feat-card {
+      background: var(--dark-3); border: 1px solid var(--border);
+      padding: 40px 32px; position: relative;
+      transition: border-color .3s, transform .3s;
+    }
+    .feat-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left; transition: transform .35s;
+    }
+    .feat-card:hover { border-color: rgba(196,160,85,.4); transform: translateY(-4px); }
+    .feat-card:hover::after { transform: scaleX(1); }
+    .feat-icon {
+      width: 48px; height: 48px;
+      background: rgba(196,160,85,.1); border: 1px solid rgba(196,160,85,.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; color: var(--gold);
+    }
+    .feat-card h3 { font-family: 'Pretendard', sans-serif; font-size: 1.0625rem; font-weight: 600; color: var(--cream); margin-bottom: 12px; }
+    .feat-card p { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── 프로세스 ── */
+    .process-section { border-top: 1px solid var(--border); }
+    .process-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 56px; border: 1px solid var(--border); }
+    .process-item { padding: 40px 28px; border-right: 1px solid var(--border); }
+    .process-item:last-child { border-right: none; }
+    .process-num { font-size: .6875rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .process-item h4 { font-family: 'Pretendard', sans-serif; font-size: 1rem; font-weight: 600; color: var(--cream); margin-bottom: 10px; }
+    .process-item p { font-size: .8125rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── 수치 하이라이트 ── */
+    .stats-bar {
+      background: var(--dark-3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-bar-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 56px 72px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .stat-item { background: var(--dark-3); padding: 36px 32px; text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.75rem; font-weight: 600;
+      color: var(--gold); line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label { font-size: .8125rem; color: var(--muted); letter-spacing: .06em; }
+
+    /* ── CTA ── */
+    .cta-section { background: var(--dark-3); border-top: 1px solid var(--border); }
+    .cta-inner {
+      max-width: 1280px; margin: 0 auto; padding: 80px 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    }
+    .cta-inner h2 {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 600; color: var(--cream); line-height: 1.35;
+    }
+    .cta-inner h2 span { color: var(--gold); }
+    .btn-gold {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 36px;
+      background: var(--gold); color: var(--black);
+      font-size: .875rem; font-weight: 600; letter-spacing: .08em;
+      text-decoration: none; text-transform: uppercase;
+      transition: background .25s, transform .2s; white-space: nowrap;
+    }
+    .btn-gold:hover { background: var(--gold-l); transform: translateY(-2px); }
+
+    /* ── 푸터 ── */
+    .footer {
+      background: var(--black); border-top: 1px solid var(--border);
+      padding: 40px 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .8125rem; color: var(--muted);
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); font-weight: 600; }
+    .footer-logo span { color: var(--gold); }
+
+    /* ── reveal ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .12s; }
+    .reveal-delay-2 { transition-delay: .24s; }
+    .reveal-delay-3 { transition-delay: .36s; }
+    .reveal-delay-4 { transition-delay: .48s; }
+
+    /* ── 반응형 ── */
+    @media (max-width: 1024px) {
+      .types-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .nav { padding: 0 24px; }
+      .hero-copy { left: 24px; bottom: 40px; }
+      .section { padding: 64px 24px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+      .types-inner { padding: 64px 24px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .process-list { grid-template-columns: 1fr 1fr; }
+      .process-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+      .cta-inner { flex-direction: column; padding: 60px 24px; text-align: center; }
+      .footer { flex-direction: column; gap: 12px; padding: 32px 24px; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .types-grid { grid-template-columns: 1fr; }
+      .process-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 네비 -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">주<span>컴퍼니</span></a>
+  <a href="index.html#services" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+      <path d="M13 8H3M7 4l-4 4 4 4"/>
+    </svg>
+    서비스 목록으로
+  </a>
+</nav>
+
+<!-- 히어로 -->
+<section class="hero">
+  <img src="images/mm_02.png" alt="상업 공간 시공 사례 — 오피스 인테리어" />
+  <div class="hero-overlay"></div>
+  <div class="hero-copy">
+    <p class="hero-eyebrow">Commercial Interior</p>
+    <h1 class="hero-title">브랜드를 공간으로<br /><em>완성합니다</em></h1>
+  </div>
+</section>
+
+<!-- 소개 -->
+<div class="section">
+  <div class="intro-grid">
+    <div class="intro-text reveal">
+      <span class="gold-line"></span>
+      <p class="section-label">상업 공간 시공</p>
+      <h2 class="section-heading">매출을 올리는 공간,<br />고객을 머물게 하는 설계</h2>
+      <p>주컴퍼니의 상업 공간 시공은 단순한 인테리어를 넘어 브랜드의 아이덴티티를 공간으로 구현합니다. 카페·레스토랑·리테일 매장·쇼룸·프랜차이즈 등 다양한 업종에 최적화된 동선과 분위기를 설계합니다.</p>
+      <p>오픈 전 일정 준수는 기본입니다. 인·허가 취득부터 소방·전기 설비, 사인물 설치까지 원스톱으로 처리해 드리며, 업종별 규정에 맞는 안전 시공을 보장합니다.</p>
+    </div>
+    <div class="intro-img reveal reveal-delay-2">
+      <img src="images/mm_02.png" alt="상업 공간 시공 사례" />
+    </div>
+  </div>
+</div>
+
+<!-- 수치 하이라이트 -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item reveal">
+      <p class="stat-num">200<span style="font-size:1.5rem">+</span></p>
+      <p class="stat-label">상업 공간 완공 건수</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <p class="stat-num">15<span style="font-size:1.5rem">개</span></p>
+      <p class="stat-label">취급 업종 분야</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <p class="stat-num">30<span style="font-size:1.5rem">일</span></p>
+      <p class="stat-label">평균 시공 완료 기간</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <p class="stat-num">98<span style="font-size:1.5rem">%</span></p>
+      <p class="stat-label">일정 내 완공률</p>
+    </div>
+  </div>
+</div>
+
+<!-- 업종별 카드 -->
+<section class="types-section">
+  <div class="types-inner">
+    <div class="reveal">
+      <span class="gold-line"></span>
+      <p class="section-label">업종별 시공</p>
+      <h2 class="section-heading">어떤 업종이든<br />최적화된 공간을 만듭니다</h2>
+    </div>
+    <div class="types-grid">
+      <div class="type-card reveal reveal-delay-1">
+        <div class="type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+          </svg>
+        </div>
+        <h3>카페 & 베이커리</h3>
+        <p>고객 체류 시간을 늘리는 조명·좌석·동선 설계. 위생·배기 기준에 맞는 주방 시공을 포함합니다.</p>
+      </div>
+      <div class="type-card reveal reveal-delay-2">
+        <div class="type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2h18l-2 7H5L3 2z"/><path d="M5 9l1 11h12l1-11"/><circle cx="10" cy="15" r="1"/><circle cx="14" cy="15" r="1"/>
+          </svg>
+        </div>
+        <h3>레스토랑 & 다이닝</h3>
+        <p>테이블 회전율과 분위기를 동시에 고려한 좌석 배치. 음식 메뉴와 어울리는 소재·톤 제안.</p>
+      </div>
+      <div class="type-card reveal reveal-delay-3">
+        <div class="type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+        </div>
+        <h3>리테일 & 쇼룸</h3>
+        <p>제품을 돋보이게 하는 조명 플랜과 진열 시스템. 브랜드 컬러를 공간 전체에 일관되게 적용합니다.</p>
+      </div>
+      <div class="type-card reveal reveal-delay-4">
+        <div class="type-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <h3>프랜차이즈 다점포</h3>
+        <p>본사 CI 가이드에 맞춰 전국 어디서든 균일한 품질로 시공합니다. 표준 공정표로 일정 리스크를 최소화합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 특징 -->
+<div class="section">
+  <div class="reveal">
+    <span class="gold-line"></span>
+    <p class="section-label">서비스 특징</p>
+    <h2 class="section-heading">주컴퍼니가 선택받는 이유</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal reveal-delay-1">
+      <div class="feat-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </div>
+      <h3>오픈일 기준 역산 공정</h3>
+      <p>오픈 예정일에 맞춰 역산한 공정표를 제시합니다. 임대료 낭비 없이 계획한 날짜에 영업을 시작하세요.</p>
+    </div>
+    <div class="feat-card reveal reveal-delay-2">
+      <div class="feat-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </div>
+      <h3>인·허가 일괄 대행</h3>
+      <p>소방·전기·위생 인허가 서류 준비부터 제출까지 대행합니다. 복잡한 행정 절차를 직접 신경 쓰실 필요가 없습니다.</p>
+    </div>
+    <div class="feat-card reveal reveal-delay-3">
+      <div class="feat-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+        </svg>
+      </div>
+      <h3>전국 현장 대응</h3>
+      <p>서울·수도권은 물론 전국 주요 도시 현장에 즉시 투입 가능한 협력 네트워크를 갖추고 있습니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 프로세스 -->
+<div class="section process-section">
+  <div class="reveal">
+    <span class="gold-line"></span>
+    <p class="section-label">시공 프로세스</p>
+    <h2 class="section-heading">오픈까지 함께하는<br />5단계 프로세스</h2>
+  </div>
+  <div class="process-list">
+    <div class="process-item reveal reveal-delay-1">
+      <p class="process-num">Step 01</p>
+      <h4>무료 상담 & 현장 조사</h4>
+      <p>업종·콘셉트·예산·오픈 일정을 파악하고 현장을 실측합니다.</p>
+    </div>
+    <div class="process-item reveal reveal-delay-2">
+      <p class="process-num">Step 02</p>
+      <h4>도면 & 3D 시안</h4>
+      <p>동선 계획, 인테리어 컨셉, 3D 시뮬레이션을 제시합니다.</p>
+    </div>
+    <div class="process-item reveal reveal-delay-3">
+      <p class="process-num">Step 03</p>
+      <h4>견적 & 계약</h4>
+      <p>세부 내역 견적과 공정표를 확정하고 계약을 체결합니다.</p>
+    </div>
+    <div class="process-item reveal reveal-delay-4">
+      <p class="process-num">Step 04</p>
+      <h4>시공 & 감리</h4>
+      <p>철거 → 설비 → 목공 → 도장 → 마감 순으로 체계적으로 진행합니다.</p>
+    </div>
+    <div class="process-item reveal" style="transition-delay:.56s">
+      <p class="process-num">Step 05</p>
+      <h4>준공 & A/S</h4>
+      <p>하자 점검 후 인도하며, 6개월 무상 A/S를 제공합니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>상업 공간 시공 문의,<br /><span>지금 바로 상담하세요</span></h2>
+    <a href="tel:010-1234-1234" class="btn-gold">
+      무료 상담 신청
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- 푸터 -->
+<footer class="footer">
+  <div class="footer-logo">주<span>컴퍼니</span></div>
+  <p>서울시 강남구 테헤란로 123 &nbsp;|&nbsp; 010-1234-1234 &nbsp;|&nbsp; test@naver.com</p>
+  <p>© 2025 주컴퍼니. All rights reserved.</p>
+</footer>
+
+<script>
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+</script>
+</body>
+</html>

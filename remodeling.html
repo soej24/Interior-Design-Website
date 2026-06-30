@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>리모델링 — 주컴퍼니</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:  #0F0E0C;
+      --dark-2: #161410;
+      --dark-3: #1E1B16;
+      --dark-4: #252018;
+      --gold:   #C4A055;
+      --gold-l: #D9BA7A;
+      --cream:  #F5F2EC;
+      --text:   #E8E4DC;
+      --muted:  #8A8480;
+      --border: rgba(196,160,85,.18);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    /* ── 네비 ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(15,14,12,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--cream); text-decoration: none; letter-spacing: .04em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-back {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .8125rem; color: var(--muted);
+      text-decoration: none; letter-spacing: .06em;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--gold); }
+    .nav-back svg { transition: transform .2s; }
+    .nav-back:hover svg { transform: translateX(-3px); }
+
+    /* ── 히어로 ── */
+    .hero {
+      position: relative;
+      height: 80vh; min-height: 520px;
+      overflow: hidden;
+      margin-top: 72px;
+    }
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(15,14,12,.25) 0%,
+        rgba(15,14,12,.45) 50%,
+        rgba(15,14,12,.96) 100%);
+    }
+    .hero-copy { position: absolute; bottom: 72px; left: 72px; }
+    .hero-eyebrow {
+      font-size: .75rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 600; line-height: 1.2; color: var(--cream);
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    /* ── 공통 ── */
+    .section { padding: 96px 72px; max-width: 1280px; margin: 0 auto; }
+    .gold-line { display: inline-block; width: 48px; height: 2px; background: var(--gold); margin-bottom: 20px; }
+    .section-label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-heading {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 600; line-height: 1.3; color: var(--cream); margin-bottom: 20px;
+    }
+
+    /* ── 소개 2열 ── */
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .intro-text p { color: rgba(232,228,220,.75); line-height: 1.85; margin-bottom: 20px; font-size: .9375rem; }
+    .intro-img { border-radius: 2px; overflow: hidden; aspect-ratio: 3/4; }
+    .intro-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .intro-img:hover img { transform: scale(1.04); }
+
+    /* ── 수치 바 ── */
+    .stats-bar { background: var(--dark-3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-bar-inner {
+      max-width: 1280px; margin: 0 auto; padding: 56px 72px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .stat-item { background: var(--dark-3); padding: 36px 32px; text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.75rem; font-weight: 600;
+      color: var(--gold); line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label { font-size: .8125rem; color: var(--muted); letter-spacing: .06em; }
+
+    /* ── 리모델링 유형 ── */
+    .types-section { background: var(--dark-2); }
+    .types-inner { max-width: 1280px; margin: 0 auto; padding: 96px 72px; }
+    .types-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
+    .type-card {
+      background: var(--dark-3); border: 1px solid var(--border);
+      padding: 44px 40px; display: flex; gap: 28px; align-items: flex-start;
+      position: relative; transition: border-color .3s, transform .3s;
+    }
+    .type-card::after {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--gold);
+      transform: scaleY(0); transform-origin: bottom; transition: transform .35s;
+    }
+    .type-card:hover { border-color: rgba(196,160,85,.35); transform: translateX(4px); }
+    .type-card:hover::after { transform: scaleY(1); }
+    .type-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: rgba(196,160,85,.1); border: 1px solid rgba(196,160,85,.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+    }
+    .type-body h3 { font-family: 'Pretendard', sans-serif; font-size: 1.125rem; font-weight: 600; color: var(--cream); margin-bottom: 10px; }
+    .type-body p { font-size: .875rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── 프로세스 타임라인 ── */
+    .timeline-section { border-top: 1px solid var(--border); }
+    .timeline { margin-top: 56px; display: flex; flex-direction: column; gap: 0; }
+    .tl-item {
+      display: grid; grid-template-columns: 72px 1fr;
+      gap: 0; border-bottom: 1px solid var(--border);
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-num {
+      padding: 36px 0 36px 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: rgba(196,160,85,.3); line-height: 1;
+      border-right: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 38px;
+    }
+    .tl-body {
+      padding: 36px 0 36px 40px;
+      display: grid; grid-template-columns: 200px 1fr; gap: 24px;
+      align-items: start;
+    }
+    .tl-body h4 {
+      font-family: 'Pretendard', sans-serif;
+      font-size: 1rem; font-weight: 600; color: var(--cream); line-height: 1.4;
+    }
+    .tl-body p { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── 특징 ── */
+    .features-section { background: var(--dark-2); }
+    .features-inner { max-width: 1280px; margin: 0 auto; padding: 96px 72px; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+    .feat-card {
+      background: var(--dark-3); border: 1px solid var(--border);
+      padding: 40px 32px; position: relative;
+      transition: border-color .3s, transform .3s;
+    }
+    .feat-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left; transition: transform .35s;
+    }
+    .feat-card:hover { border-color: rgba(196,160,85,.4); transform: translateY(-4px); }
+    .feat-card:hover::after { transform: scaleX(1); }
+    .feat-icon {
+      width: 48px; height: 48px;
+      background: rgba(196,160,85,.1); border: 1px solid rgba(196,160,85,.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; color: var(--gold);
+    }
+    .feat-card h3 { font-family: 'Pretendard', sans-serif; font-size: 1.0625rem; font-weight: 600; color: var(--cream); margin-bottom: 12px; }
+    .feat-card p { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: var(--dark-3); border-top: 1px solid var(--border); }
+    .cta-inner {
+      max-width: 1280px; margin: 0 auto; padding: 80px 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    }
+    .cta-inner h2 {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 600; color: var(--cream); line-height: 1.35;
+    }
+    .cta-inner h2 span { color: var(--gold); }
+    .btn-gold {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 36px;
+      background: var(--gold); color: var(--black);
+      font-size: .875rem; font-weight: 600; letter-spacing: .08em;
+      text-decoration: none; text-transform: uppercase;
+      transition: background .25s, transform .2s; white-space: nowrap;
+    }
+    .btn-gold:hover { background: var(--gold-l); transform: translateY(-2px); }
+
+    /* ── 푸터 ── */
+    .footer {
+      background: var(--black); border-top: 1px solid var(--border);
+      padding: 40px 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .8125rem; color: var(--muted);
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); font-weight: 600; }
+    .footer-logo span { color: var(--gold); }
+
+    /* ── reveal ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .12s; }
+    .reveal-delay-2 { transition-delay: .24s; }
+    .reveal-delay-3 { transition-delay: .36s; }
+    .reveal-delay-4 { transition-delay: .48s; }
+
+    /* ── 반응형 ── */
+    @media (max-width: 900px) {
+      .nav { padding: 0 24px; }
+      .hero-copy { left: 24px; bottom: 40px; }
+      .section { padding: 64px 24px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+      .types-inner { padding: 64px 24px; }
+      .types-grid { grid-template-columns: 1fr; }
+      .features-inner { padding: 64px 24px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .tl-body { grid-template-columns: 1fr; gap: 8px; padding-left: 24px; }
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+      .cta-inner { flex-direction: column; padding: 60px 24px; text-align: center; }
+      .footer { flex-direction: column; gap: 12px; padding: 32px 24px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 네비 -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">주<span>컴퍼니</span></a>
+  <a href="index.html#services" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+      <path d="M13 8H3M7 4l-4 4 4 4"/>
+    </svg>
+    서비스 목록으로
+  </a>
+</nav>
+
+<!-- 히어로 -->
+<section class="hero">
+  <img src="images/mm_01.png" alt="리모델링 시공 사례 — 모던 주택 외관" />
+  <div class="hero-overlay"></div>
+  <div class="hero-copy">
+    <p class="hero-eyebrow">Remodeling</p>
+    <h1 class="hero-title">낡은 공간을<br /><em>새로운 가치</em>로</h1>
+  </div>
+</section>
+
+<!-- 소개 -->
+<div class="section">
+  <div class="intro-grid">
+    <div class="intro-text reveal">
+      <span class="gold-line"></span>
+      <p class="section-label">리모델링</p>
+      <h2 class="section-heading">구조부터 마감재까지<br />전면 재탄생</h2>
+      <p>주컴퍼니의 리모델링은 단순한 도배·장판 교체가 아닙니다. 노후된 배관·전기 설비 교체부터 내력벽을 고려한 구조 변경, 창호 교체, 고급 마감재 시공까지 공간을 완전히 새롭게 만들어 드립니다.</p>
+      <p>20년 이상 된 아파트, 노후 단독주택, 상가 건물 전면 리모델링 경험을 바탕으로 구조 안전 진단부터 준공 신고까지 원스톱으로 처리합니다. 공사 중 발생하는 예상치 못한 하자도 추가 비용 없이 해결합니다.</p>
+    </div>
+    <div class="intro-img reveal reveal-delay-2">
+      <img src="images/mm_01.png" alt="리모델링 완공 사례" />
+    </div>
+  </div>
+</div>
+
+<!-- 수치 바 -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item reveal">
+      <p class="stat-num">300<span style="font-size:1.5rem">+</span></p>
+      <p class="stat-label">리모델링 완공 건수</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <p class="stat-num">20<span style="font-size:1.5rem">년+</span></p>
+      <p class="stat-label">평균 시공 건물 연령</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <p class="stat-num">60<span style="font-size:1.5rem">일</span></p>
+      <p class="stat-label">전면 리모델링 평균 기간</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <p class="stat-num">1<span style="font-size:1.5rem">년</span></p>
+      <p class="stat-label">무상 A/S 보증 기간</p>
+    </div>
+  </div>
+</div>
+
+<!-- 리모델링 유형 -->
+<section class="types-section">
+  <div class="types-inner">
+    <div class="reveal">
+      <span class="gold-line"></span>
+      <p class="section-label">리모델링 유형</p>
+      <h2 class="section-heading">어떤 공간이든<br />맞춤 리모델링을 제공합니다</h2>
+    </div>
+    <div class="types-grid">
+      <div class="type-card reveal reveal-delay-1">
+        <div class="type-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/>
+          </svg>
+        </div>
+        <div class="type-body">
+          <h3>아파트 전면 리모델링</h3>
+          <p>노후 아파트의 배관·전기·욕실·주방을 전면 교체합니다. 내부 구조 변경으로 현대적인 오픈형 평면으로 탈바꿈시킵니다. 입주 전 빈집 공사로 소음 민원을 최소화합니다.</p>
+        </div>
+      </div>
+      <div class="type-card reveal reveal-delay-2">
+        <div class="type-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/>
+          </svg>
+        </div>
+        <div class="type-body">
+          <h3>단독·다가구 주택</h3>
+          <p>외관 단열 마감부터 내부 전기·설비·인테리어까지 통합 리모델링합니다. 건폐율·용적률 범위 내 증축 설계도 병행합니다.</p>
+        </div>
+      </div>
+      <div class="type-card reveal reveal-delay-1">
+        <div class="type-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+          </svg>
+        </div>
+        <div class="type-body">
+          <h3>상가 & 건물 전체 리모델링</h3>
+          <p>노후 상가·근린생활시설의 파사드 교체, 공용부 리뉴얼, 임대 세대별 내부 시공을 일괄 진행합니다. 리모델링 후 임대 수익 극대화에 초점을 맞춥니다.</p>
+        </div>
+      </div>
+      <div class="type-card reveal reveal-delay-2">
+        <div class="type-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <div class="type-body">
+          <h3>부분 리모델링</h3>
+          <p>욕실·주방·바닥재 등 특정 영역만 선택해 리모델링합니다. 예산을 최소화하면서도 최대의 공간 변화 효과를 이끌어 냅니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 시공 프로세스 타임라인 -->
+<div class="section timeline-section">
+  <div class="reveal">
+    <span class="gold-line"></span>
+    <p class="section-label">시공 프로세스</p>
+    <h2 class="section-heading">진단부터 완공까지<br />6단계 리모델링 프로세스</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-num">01</div>
+      <div class="tl-body">
+        <h4>현장 진단 & 무료 상담</h4>
+        <p>건물 노후도, 구조 현황, 법적 제한 사항을 현장에서 직접 진단합니다. 예산 범위 안에서 최적의 리모델링 방향을 제안합니다.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal reveal-delay-1">
+      <div class="tl-num">02</div>
+      <div class="tl-body">
+        <h4>설계 & 3D 시뮬레이션</h4>
+        <p>구조 변경 계획, 자재 선정, 3D 렌더링을 통해 완성 후 모습을 미리 확인하고 수정합니다.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal reveal-delay-2">
+      <div class="tl-num">03</div>
+      <div class="tl-body">
+        <h4>견적 확정 & 계약</h4>
+        <p>자재·인건비·공기·보증 조건을 명시한 세부 내역서를 제공합니다. 추후 추가 비용 발생 없이 계약서대로 시공합니다.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal reveal-delay-3">
+      <div class="tl-num">04</div>
+      <div class="tl-body">
+        <h4>철거 & 설비 교체</h4>
+        <p>기존 마감재 철거 후 노후 배관·전기·난방 설비를 전면 교체합니다. 철거 중 발견되는 추가 하자도 즉시 처리합니다.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal reveal-delay-4">
+      <div class="tl-num">05</div>
+      <div class="tl-body">
+        <h4>인테리어 마감 시공</h4>
+        <p>목공·도장·타일·마루·창호·조명 순으로 마감 공사를 진행합니다. 각 공정마다 품질 검수를 실시합니다.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal" style="transition-delay:.56s">
+      <div class="tl-num">06</div>
+      <div class="tl-body">
+        <h4>준공 점검 & 1년 A/S</h4>
+        <p>고객과 함께 전 공정 하자 점검 후 공간을 인도합니다. 1년간 무상 A/S를 제공해 안심하고 사용하실 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 특징 -->
+<section class="features-section">
+  <div class="features-inner">
+    <div class="reveal">
+      <span class="gold-line"></span>
+      <p class="section-label">서비스 특징</p>
+      <h2 class="section-heading">주컴퍼니 리모델링의<br />핵심 강점</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3>추가 비용 없는 확정 견적</h3>
+        <p>계약 시 확정된 금액 이외의 추가 청구는 없습니다. 공사 중 발견되는 기존 하자도 계약 범위 내에서 처리합니다.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/>
+          </svg>
+        </div>
+        <h3>설비·구조 전문팀 보유</h3>
+        <p>배관·전기·난방 설비 전문 인력과 구조 전문가를 자체 보유하고 있어, 외주 없이 빠르고 정확한 시공이 가능합니다.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+          </svg>
+        </div>
+        <h3>거주 중 리모델링 가능</h3>
+        <p>이사 없이 생활하면서 구역별로 순차 시공하는 방식을 제안합니다. 소음·분진 차단 양생 작업으로 생활 불편을 최소화합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>리모델링 비용이 궁금하신가요?<br /><span>현장 방문 후 무료 견적을 드립니다</span></h2>
+    <a href="tel:010-1234-1234" class="btn-gold">
+      무료 견적 신청
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- 푸터 -->
+<footer class="footer">
+  <div class="footer-logo">주<span>컴퍼니</span></div>
+  <p>서울시 강남구 테헤란로 123 &nbsp;|&nbsp; 010-1234-1234 &nbsp;|&nbsp; test@naver.com</p>
+  <p>© 2025 주컴퍼니. All rights reserved.</p>
+</footer>
+
+<script>
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+</script>
+</body>
+</html>

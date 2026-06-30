@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오피스 인테리어 — 주컴퍼니</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:  #0F0E0C;
+      --dark-2: #161410;
+      --dark-3: #1E1B16;
+      --dark-4: #252018;
+      --gold:   #C4A055;
+      --gold-l: #D9BA7A;
+      --cream:  #F5F2EC;
+      --text:   #E8E4DC;
+      --muted:  #8A8480;
+      --border: rgba(196,160,85,.18);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    /* ── 네비 ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(15,14,12,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--cream); text-decoration: none; letter-spacing: .04em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-back {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .8125rem; color: var(--muted);
+      text-decoration: none; letter-spacing: .06em;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--gold); }
+    .nav-back svg { transition: transform .2s; }
+    .nav-back:hover svg { transform: translateX(-3px); }
+
+    /* ── 히어로 ── */
+    .hero {
+      position: relative;
+      height: 72vh; min-height: 480px;
+      overflow: hidden;
+      margin-top: 72px;
+    }
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(15,14,12,.3) 0%,
+        rgba(15,14,12,.5) 50%,
+        rgba(15,14,12,.95) 100%);
+    }
+    .hero-copy { position: absolute; bottom: 64px; left: 72px; }
+    .hero-eyebrow {
+      font-size: .75rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 600; line-height: 1.2; color: var(--cream);
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    /* ── 공통 ── */
+    .section { padding: 96px 72px; max-width: 1280px; margin: 0 auto; }
+    .gold-line { display: inline-block; width: 48px; height: 2px; background: var(--gold); margin-bottom: 20px; }
+    .section-label { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-heading {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 600; line-height: 1.3; color: var(--cream); margin-bottom: 20px;
+    }
+
+    /* ── 소개 2열 ── */
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .intro-text p { color: rgba(232,228,220,.75); line-height: 1.85; margin-bottom: 20px; font-size: .9375rem; }
+    .intro-img { border-radius: 2px; overflow: hidden; aspect-ratio: 4/3; }
+    .intro-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .intro-img:hover img { transform: scale(1.04); }
+
+    /* ── 공간 유형 탭형 그리드 ── */
+    .zone-section { background: var(--dark-2); }
+    .zone-inner { max-width: 1280px; margin: 0 auto; padding: 96px 72px; }
+    .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-top: 56px; }
+    .zone-card {
+      background: var(--dark-3); padding: 44px 32px;
+      position: relative; transition: background .3s;
+    }
+    .zone-card:hover { background: var(--dark-4); }
+    .zone-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--gold);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform .35s;
+    }
+    .zone-card:hover::before { transform: scaleY(1); }
+    .zone-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 600;
+      color: rgba(196,160,85,.18); line-height: 1; margin-bottom: 16px;
+    }
+    .zone-card h3 { font-family: 'Pretendard', sans-serif; font-size: 1.0625rem; font-weight: 600; color: var(--cream); margin-bottom: 10px; }
+    .zone-card p { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── 수치 바 ── */
+    .stats-bar { background: var(--dark-3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-bar-inner {
+      max-width: 1280px; margin: 0 auto; padding: 56px 72px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .stat-item { background: var(--dark-3); padding: 36px 32px; text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.75rem; font-weight: 600;
+      color: var(--gold); line-height: 1; margin-bottom: 8px;
+    }
+    .stat-label { font-size: .8125rem; color: var(--muted); letter-spacing: .06em; }
+
+    /* ── 특징 ── */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+    .feat-card {
+      background: var(--dark-3); border: 1px solid var(--border);
+      padding: 40px 32px; position: relative;
+      transition: border-color .3s, transform .3s;
+    }
+    .feat-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left; transition: transform .35s;
+    }
+    .feat-card:hover { border-color: rgba(196,160,85,.4); transform: translateY(-4px); }
+    .feat-card:hover::after { transform: scaleX(1); }
+    .feat-icon {
+      width: 48px; height: 48px;
+      background: rgba(196,160,85,.1); border: 1px solid rgba(196,160,85,.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; color: var(--gold);
+    }
+    .feat-card h3 { font-family: 'Pretendard', sans-serif; font-size: 1.0625rem; font-weight: 600; color: var(--cream); margin-bottom: 12px; }
+    .feat-card p { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── 프로세스 ── */
+    .process-section { border-top: 1px solid var(--border); }
+    .process-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 56px; border: 1px solid var(--border); }
+    .process-item { padding: 40px 28px; border-right: 1px solid var(--border); }
+    .process-item:last-child { border-right: none; }
+    .process-num { font-size: .6875rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .process-item h4 { font-family: 'Pretendard', sans-serif; font-size: 1rem; font-weight: 600; color: var(--cream); margin-bottom: 10px; }
+    .process-item p { font-size: .8125rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── CTA ── */
+    .cta-section { background: var(--dark-3); border-top: 1px solid var(--border); }
+    .cta-inner {
+      max-width: 1280px; margin: 0 auto; padding: 80px 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    }
+    .cta-inner h2 {
+      font-family: 'Playfair Display', 'Pretendard', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 600; color: var(--cream); line-height: 1.35;
+    }
+    .cta-inner h2 span { color: var(--gold); }
+    .btn-gold {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 36px;
+      background: var(--gold); color: var(--black);
+      font-size: .875rem; font-weight: 600; letter-spacing: .08em;
+      text-decoration: none; text-transform: uppercase;
+      transition: background .25s, transform .2s; white-space: nowrap;
+    }
+    .btn-gold:hover { background: var(--gold-l); transform: translateY(-2px); }
+
+    /* ── 푸터 ── */
+    .footer {
+      background: var(--black); border-top: 1px solid var(--border);
+      padding: 40px 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .8125rem; color: var(--muted);
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); font-weight: 600; }
+    .footer-logo span { color: var(--gold); }
+
+    /* ── reveal ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .12s; }
+    .reveal-delay-2 { transition-delay: .24s; }
+    .reveal-delay-3 { transition-delay: .36s; }
+    .reveal-delay-4 { transition-delay: .48s; }
+
+    /* ── 반응형 ── */
+    @media (max-width: 900px) {
+      .nav { padding: 0 24px; }
+      .hero-copy { left: 24px; bottom: 40px; }
+      .section { padding: 64px 24px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+      .zone-inner { padding: 64px 24px; }
+      .zone-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .process-list { grid-template-columns: 1fr 1fr; }
+      .process-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+      .cta-inner { flex-direction: column; padding: 60px 24px; text-align: center; }
+      .footer { flex-direction: column; gap: 12px; padding: 32px 24px; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .process-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 네비 -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">주<span>컴퍼니</span></a>
+  <a href="index.html#services" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+      <path d="M13 8H3M7 4l-4 4 4 4"/>
+    </svg>
+    서비스 목록으로
+  </a>
+</nav>
+
+<!-- 히어로 -->
+<section class="hero">
+  <img src="images/mm_03.png" alt="오피스 인테리어 시공 사례 — 업무 공간" />
+  <div class="hero-overlay"></div>
+  <div class="hero-copy">
+    <p class="hero-eyebrow">Office Interior</p>
+    <h1 class="hero-title">일하고 싶어지는<br /><em>오피스 공간</em></h1>
+  </div>
+</section>
+
+<!-- 소개 -->
+<div class="section">
+  <div class="intro-grid">
+    <div class="intro-text reveal">
+      <span class="gold-line"></span>
+      <p class="section-label">오피스 인테리어</p>
+      <h2 class="section-heading">업무 효율과 브랜드 가치를<br />동시에 높입니다</h2>
+      <p>주컴퍼니의 오피스 인테리어는 직원의 생산성과 만족도를 높이는 공간 설계를 기반으로 합니다. 집중 업무존, 협업 공간, 휴게 영역을 균형 있게 배치해 조직의 문화와 일하는 방식을 공간으로 표현합니다.</p>
+      <p>임원실·회의실·리셉션 등 각 존별 마감재와 조명 계획을 달리해 공간마다 고유한 분위기를 연출합니다. 기업 CI에 맞춘 컬러 시스템과 사인물까지 일괄 납품합니다.</p>
+    </div>
+    <div class="intro-img reveal reveal-delay-2">
+      <img src="images/mm_03.png" alt="오피스 인테리어 시공 사례" />
+    </div>
+  </div>
+</div>
+
+<!-- 수치 바 -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item reveal">
+      <p class="stat-num">150<span style="font-size:1.5rem">+</span></p>
+      <p class="stat-label">오피스 시공 완료</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <p class="stat-num">3<span style="font-size:1.5rem">천평+</span></p>
+      <p class="stat-label">최대 단일 프로젝트</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <p class="stat-num">45<span style="font-size:1.5rem">일</span></p>
+      <p class="stat-label">평균 시공 완료 기간</p>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <p class="stat-num">97<span style="font-size:1.5rem">%</span></p>
+      <p class="stat-label">재계약·추천 고객 비율</p>
+    </div>
+  </div>
+</div>
+
+<!-- 공간 유형 -->
+<section class="zone-section">
+  <div class="zone-inner">
+    <div class="reveal">
+      <span class="gold-line"></span>
+      <p class="section-label">공간 구성</p>
+      <h2 class="section-heading">조직의 일하는 방식에 맞는<br />공간을 설계합니다</h2>
+    </div>
+    <div class="zone-grid">
+      <div class="zone-card reveal reveal-delay-1">
+        <p class="zone-num">01</p>
+        <h3>집중 업무 공간</h3>
+        <p>소음 차단 파티션과 흡음재를 활용해 개인 집중도를 극대화합니다. 높이 조절 책상과 인체공학 의자 배치 계획을 함께 제안합니다.</p>
+      </div>
+      <div class="zone-card reveal reveal-delay-2">
+        <p class="zone-num">02</p>
+        <h3>협업 & 회의 공간</h3>
+        <p>오픈 콜라보레이션 존부터 소형·중형·대형 회의실까지 다양한 크기의 협업 공간을 구성합니다. 영상회의용 음향·조명도 포함합니다.</p>
+      </div>
+      <div class="zone-card reveal reveal-delay-3">
+        <p class="zone-num">03</p>
+        <h3>리셉션 & 라운지</h3>
+        <p>첫인상을 결정하는 리셉션 데스크와 대기 공간을 기업 CI에 맞게 설계합니다. 브랜드 로고 조형물 및 사인물 제작·설치도 병행합니다.</p>
+      </div>
+      <div class="zone-card reveal reveal-delay-1">
+        <p class="zone-num">04</p>
+        <h3>임원실 & 응접실</h3>
+        <p>프라이버시와 품격을 동시에 갖춘 임원 공간을 구현합니다. 고급 원목·패브릭·유리 소재를 조합한 고급스러운 마감을 제공합니다.</p>
+      </div>
+      <div class="zone-card reveal reveal-delay-2">
+        <p class="zone-num">05</p>
+        <h3>휴게 & 카페테리아</h3>
+        <p>직원 만족도를 높이는 휴게 공간과 카페테리아를 설계합니다. 자연 채광과 식물 요소를 적극 활용해 재충전 분위기를 조성합니다.</p>
+      </div>
+      <div class="zone-card reveal reveal-delay-3">
+        <p class="zone-num">06</p>
+        <h3>서버룸 & 특수 공간</h3>
+        <p>항온·항습이 필요한 서버룸, 보안 구역, 아카이브실 등 특수 용도 공간도 설계 규정에 맞춰 시공합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 특징 -->
+<div class="section">
+  <div class="reveal">
+    <span class="gold-line"></span>
+    <p class="section-label">서비스 특징</p>
+    <h2 class="section-heading">주컴퍼니 오피스 시공의<br />차별점</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal reveal-delay-1">
+      <div class="feat-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h3>야간·주말 시공 가능</h3>
+      <p>영업 중단 없이 공사를 진행할 수 있도록 야간 및 주말 집중 시공을 제공합니다. 업무 연속성을 최대한 보장합니다.</p>
+    </div>
+    <div class="feat-card reveal reveal-delay-2">
+      <div class="feat-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+        </svg>
+      </div>
+      <h3>구역별 단계 시공</h3>
+      <p>층별·구역별로 단계를 나눠 시공해 직원들이 이동하며 업무를 지속할 수 있는 방식을 제안합니다.</p>
+    </div>
+    <div class="feat-card reveal reveal-delay-3">
+      <div class="feat-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <h3>납기일 100% 준수</h3>
+      <p>이전 일정, 전산 이전, 개소식에 차질이 없도록 역산 공정표를 수립하고 PM이 매일 공정 현황을 보고합니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 프로세스 -->
+<div class="section process-section">
+  <div class="reveal">
+    <span class="gold-line"></span>
+    <p class="section-label">시공 프로세스</p>
+    <h2 class="section-heading">입주까지 함께하는<br />5단계 프로세스</h2>
+  </div>
+  <div class="process-list">
+    <div class="process-item reveal reveal-delay-1">
+      <p class="process-num">Step 01</p>
+      <h4>사전 조사 & 요구 분석</h4>
+      <p>조직 규모, 업무 방식, CI, 이전 일정을 파악합니다.</p>
+    </div>
+    <div class="process-item reveal reveal-delay-2">
+      <p class="process-num">Step 02</p>
+      <h4>공간 계획 & 3D 설계</h4>
+      <p>존별 배치, 동선, 조명 계획을 3D로 제시합니다.</p>
+    </div>
+    <div class="process-item reveal reveal-delay-3">
+      <p class="process-num">Step 03</p>
+      <h4>견적 확정 & 계약</h4>
+      <p>내역 견적과 단계별 공정표를 합의 후 계약합니다.</p>
+    </div>
+    <div class="process-item reveal reveal-delay-4">
+      <p class="process-num">Step 04</p>
+      <h4>단계 시공 & 감리</h4>
+      <p>구역별 순차 시공으로 업무 중단을 최소화합니다.</p>
+    </div>
+    <div class="process-item reveal" style="transition-delay:.56s">
+      <p class="process-num">Step 05</p>
+      <h4>준공 점검 & A/S</h4>
+      <p>하자 점검 후 인도하며 6개월 무상 A/S를 제공합니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>오피스 이전·리뉴얼 계획 중이신가요?<br /><span>지금 바로 무료 상담을 받으세요</span></h2>
+    <a href="tel:010-1234-1234" class="btn-gold">
+      무료 상담 신청
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- 푸터 -->
+<footer class="footer">
+  <div class="footer-logo">주<span>컴퍼니</span></div>
+  <p>서울시 강남구 테헤란로 123 &nbsp;|&nbsp; 010-1234-1234 &nbsp;|&nbsp; test@naver.com</p>
+  <p>© 2025 주컴퍼니. All rights reserved.</p>
+</footer>
+
+<script>
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+</script>
+</body>
+</html>
